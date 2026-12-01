@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.tabstudio.ai"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.tabstudio.ai"
@@ -36,6 +36,10 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+        freeCompilerArgs.addAll(
+            "-opt-in=kotlin.contracts.ExperimentalContracts",
+            "-opt-in=kotlin.ExperimentalUnsignedTypes"
+        )
     }
 }
 
